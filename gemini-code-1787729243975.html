@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResourceForecaster | ML Demand Prediction</title>
+    <style>
+        /* Base Styles & Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8fafc;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: #1e293b;
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav h1 {
+            font-size: 1.5rem;
+            color: #38bdf8;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        /* Hero Section */
+        header {
+            background: linear-gradient(135deg, #0f172a 0%, #3b82f6 100%);
+            color: white;
+            padding: 6rem 5%;
+            text-align: center;
+        }
+
+        header h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem auto;
+            color: #e2e8f0;
+        }
+
+        /* General Section Styling */
+        section {
+            padding: 4rem 5%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h3 {
+            font-size: 2rem;
+            color: #0f172a;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        h3::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: #3b82f6;
+            margin: 0.5rem auto 0 auto;
+            border-radius: 2px;
+        }
+
+        /* Grid Layouts for Content */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h4 {
+            color: #2563eb;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        ul.styled-list {
+            list-style: none;
+        }
+
+        ul.styled-list li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        ul.styled-list li::before {
+            content: '•';
+            color: #3b82f6;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1e293b;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            nav ul {
+                display: none; /* Can be replaced with a hamburger menu */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <h1>ResourceForecaster</h1>
+        <ul>
+            <li><a href="#about">Background</a></li>
+            <li><a href="#problem">Problem</a></li>
+            <li><a href="#scope">Scope</a></li>
+            <li><a href="#significance">Significance</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <h2>Population-Driven Resource Forecasting</h2>
+        <p>Leveraging Machine Learning to predict water and energy demand across urban and rural landscapes for a sustainable future.</p>
+    </header>
+
+    <section id="about" class="container">
+        <h3>Introduction & Background</h3>
+        <div class="grid-2">
+            <div>
+                <p>Rapid urbanization and population growth have created unprecedented challenges in managing essential resources such as water and energy. Urban centers face rising consumption due to industrialization and lifestyle changes, while rural regions struggle with resource scarcity and uneven distribution.</p>
+                <br>
+                <p>Accurate forecasting of demand is critical for sustainable planning, infrastructure development, and policy formulation.</p>
+            </div>
+            <div class="card">
+                <h4>Why Machine Learning?</h4>
+                <p>Traditional forecasting methods often rely on statistical models that fail to capture the complexity of modern consumption behaviors influenced by migration, socio-economic factors, and climate variability. Our approach uses <strong>SVM, KNN, and Logistic Regression</strong> to uncover non-linear relationships, balancing accuracy, interpretability, and computational efficiency.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="problem" style="background-color: white;">
+        <div class="container">
+            <h3>The Problem & Our Objectives</h3>
+            <div class="grid-2">
+                <div class="card" style="background-color: #fef2f2; border-left: 4px solid #ef4444;">
+                    <h4 style="color: #ef4444;">Problem Statement</h4>
+                    <p>Existing forecasting models often treat urban and rural regions uniformly, leading to inefficiencies. The absence of a targeted system results in:</p>
+                    <ul class="styled-list" style="margin-top: 1rem;">
+                        <li>Inaccurate demand predictions</li>
+                        <li>Resource wastage in urban centers</li>
+                        <li>Shortages and inequitable distribution in rural areas</li>
+                    </ul>
+                </div>
+                <div class="card" style="background-color: #f0fdf4; border-left: 4px solid #22c55e;">
+                    <h4 style="color: #22c55e;">Primary Objectives</h4>
+                    <ul class="styled-list">
+                        <li>Develop a framework integrating demographic and consumption data.</li>
+                        <li>Implement SVM, KNN, and Logistic Regression models.</li>
+                        <li>Compare urban vs rural demand to highlight disparities.</li>
+                        <li>Provide actionable insights for policymakers and utility providers.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="scope" class="container">
+        <h3>Project Scope</h3>
+        <div class="grid-3">
+            <div class="card">
+                <h4>🏙️ Urban Regions</h4>
+                <p>Focuses on areas with high population density, heavy industrial demand, and complex, lifestyle-driven consumption patterns.</p>
+            </div>
+            <div class="card">
+                <h4>🌾 Rural Regions</h4>
+                <p>Focuses on areas characterized by agricultural dependency, limited infrastructure, and high seasonal variability.</p>
+            </div>
+            <div class="card">
+                <h4>🤖 ML Models</h4>
+                <p><strong>SVM:</strong> High-accuracy classification.<br>
+                   <strong>KNN:</strong> Personalized demand prediction.<br>
+                   <strong>Logistic Regression:</strong> Interpretability and probability-based analysis.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="significance" style="background-color: #eff6ff;">
+        <div class="container">
+            <h3>Significance of the Study</h3>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 2rem auto;">This research contributes significantly to sustainable resource management by translating complex data into actionable real-world benefits.</p>
+            <div class="grid-2">
+                <ul class="styled-list">
+                    <li><strong>Enhancing Accuracy:</strong> Improving forecast reliability through advanced machine learning techniques.</li>
+                    <li><strong>Data-Driven Policy:</strong> Supporting governmental and organizational decisions with concrete evidence.</li>
+                </ul>
+                <ul class="styled-list">
+                    <li><strong>Equitable Distribution:</strong> Ensuring fair access to water and energy resources across all regions.</li>
+                    <li><strong>Bridging the Divide:</strong> Directly addressing and solving the urban-rural gap in consumption forecasting.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Population-Driven Forecasting Framework Project. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
